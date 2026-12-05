@@ -4,13 +4,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Click Speed</title>
+    <style>
+        body{
+            margin:0;
+            padding: 0;
+        }
+        #logo{
+            background-color: aqua;
+            font-weight: bold;
+            text-align: center;
+            font-size: 30px;
+        }
+        #game{
+            background-color: black;
+            height: 90vh;
+            color: whitesmoke;
+            display:flex;
+            flex-direction: row;
+        }
+        #announce{
+            font-weight: bold;
+            font-size: 35px;
+            align-self: center;
+            text-align: center;
+            margin-top: calc(50vw - 35px);
+        }
+        #cover{
+            height: 100vh;
+            width:100vw;
+        }
+        #score{
+            font-weight: bold;
+            align-self: center;
+            text-align: center;
+        }
+        #hs{
+            text-align: center;
+            font-weight: bold;
+        }
+        #announce2{
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 <body>
     <div id="logo">Click Speed Test</div>
     <div id="game">
-        <div id="hs"></div>
-        <div id="announce"></div>
-        <div id="score"></div>
+        <div id="cover">
+            <div id="hs"></div>
+            <div id="announce">Click to start!!!</div>
+            <div id="score"></div>
+            <div id="announce2"></div>
+        </div>
     </div>
+
+    <script>
+        const hs= document.getElementById('hs')
+        const announce= document.getElementById('announce')
+        const score= document.getElementById('score')
+        let click=0;
+        let state='prestart'
+        let bg= document.getElementById('game')
+        let hsc= localStorage.getItem('csths') || 0;
+        hs.innerHTML= 'Highscore: ' +hsc;
+        const announce2 = document.getElementById('announce2')
+
+        document.getElementById('game').addEventListener('click',function (){
+            if (state=='prestart'){
+                announce.innerHTML= 'Start pressing!!!';
+                state='clickscreen';
+                setTimeout(()=>{
+                    state='timeup'
+                },10000)
+            }
+            if (state=='clickscreen'){
+                bg.style.backgroundColor= 'limegreen'
+                click+=1;
+                score.innerHTML=click
+
+                if (click>hsc){
+                    hsc=click;
+                    hs.innerHTML= 'Highscore : '+ hsc;
+                    localStorage.setItem('csths', hsc)
+                }
+            }
+
+            if (state=='timeup'){
+                bg.style.backgroundColor = 'red';
+                announce.innerHTML= 'TIME IS UP!!';
+                score.innerHTML= 'score: '+click
+                state='end'
+                announce2.innerHTML = 'Click to start again!'
+            }
+
+            if (state=='end'){
+                announce.innerHTML = 'Click to start!';
+                announce2.innerHTML=''
+                click=0;
+                bg.style.backgroundColor='black'
+                state='prestart'
+                score.innerHTML=''
+            }
+        })
+    </script>
 </body>
 </html>
