@@ -80,6 +80,21 @@
         #ans::placeholder{
             text-align: center;
         }
+        #remembertext{
+            color:whitesmoke;
+            font-size: 14px;
+            text-align:left;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        #timer{
+            text-align: center;
+            font-weight: bold;
+            color:whitesmoke;
+        }
+        #timer{
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body>
@@ -87,6 +102,7 @@
     <div id="game">
         <div id="announce">SELECT MODE: </div>
         <div id="remembertext"></div>
+        <div id="timer"></div>
         <div id="typebutton">
             <button id='sentbut' onclick="sent()">SENTENCE</button>
             <button id='random' onclick="randombut()">RANDOM WORDS</button>
@@ -107,7 +123,23 @@
         let difficulty='';
         let state='prestart';
         let ques= document.getElementById('remembertext')
+        let textq='';
 
+        async function randomword(){
+            try{
+                const json1 = await fetch(`https://random-word-api.herokuapp.com/word?diff=${difficulty}&number=5`)
+                const words = await json1.json();
+                let i=0
+                let show=''
+                while (i!=words.length){
+                    show= show+' '+ words[i]
+                    i+=1;
+                }
+                ques.innerHTML= show;
+            }catch(error){
+                console.log('COULDNT FETCH')
+            }
+        }
         function sent(){
             mode='sentence';
             state='difficultyselect';
@@ -119,20 +151,20 @@
             checks();
         }
         function easy(){
-            difficulty=3;
+            difficulty=2;
             state='textshow';
             checks();
 
         }
         function medium(){
             state='textshow'
-            difficulty=2
+            difficulty=3
             checks();
 
         }
         function hard(){
             state='textshow'
-            difficulty=1;
+            difficulty=4;
             checks();
 
         }
@@ -145,10 +177,26 @@
             }
             if (state=='textshow'){
                 document.getElementById('difficultybut').style.display= 'none';
-                document.getElementById('announce').innerHTML= 'REMEMBER THE FOLLOWING: '
-                ques.innerHTML
+                document.getElementById('announce').innerHTML= 'REMEMBER THE FOLLOWING: ';
+                ques.innerHTML= 'Loading, please wait'
+                randomword();
+
+                let seconds=Math.floor(20/difficulty)+3;
+                const countdown = setInterval(() => {
+                    seconds--;
+                    document.getElementById('timer').innerHTML= seconds
+                    if (seconds<0){
+                        state='input';
+                        final();
+                    }
+                }, 1000);
             }
             
+        }
+
+        function final(){
+            ques.style.display= 'none';
+            document.getElementById('announce').innerHTML= 'WRITE WHAT YOU REMEMBER';
         }
     </script>
 </body>
