@@ -30,6 +30,7 @@ body{
 #mainblock{
     gap:20px;
     display: flex;
+    flex-wrap: wrap;
 }
 
 .game{

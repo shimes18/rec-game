@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory test (text)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: #0b1021;
+        }
+        #header{
+            background-color: #3b0a6e;
+            color: limegreen;
+            font-weight: bold;
+            text-align: center;
+            font-size: 25px;
+        }
+        #typebutton{
+            display: flex;
+            align-self: center;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            gap: 20px;
+        }
+        #difficultybut{
+            display: none;
+            gap: 15px;
+            justify-content: center;
+        }
+        #inputs{
+            display:none;
+            flex-direction: column;
+            align-items: center;
+        }
+        button{
+            background-color: limegreen;
+            width: fit-content;
+            color: whitesmoke;
+            font-weight: bolder;
+            font-size: 20px;
+            margin-top: 10px;
+            border-style: none;
+            border-radius: 5px;
+            transition: 0.1s ease-in-out all;
+        }
+        button:hover{
+            transform: scale(1.2);
+            background-color: whitesmoke;
+            color: limegreen;
+        }
+        #announce{
+            color: whitesmoke;
+            font-size: 20px;
+            font-weight: bold;
+            justify-content: center;
+            align-self: center;
+            text-align: center;
+            margin-top: 30vh;
+            margin-bottom: 20px;
+        }
+        #ans{
+            background-color: #0b1021;
+            border-style: none;
+            color: whitesmoke;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        #ans:focus{
+            border-style: none;
+        }
+        #ans::placeholder{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">MEMORY TEST</div>
+    <div id="game">
+        <div id="announce">SELECT MODE: </div>
+        <div id="remembertext"></div>
+        <div id="typebutton">
+            <button id='sentbut' onclick="sent()">SENTENCE</button>
+            <button id='random' onclick="randombut()">RANDOM WORDS</button>
+        </div>
+        <div id="difficultybut">
+            <button id="easy" onclick="easy()">EASY</button>
+            <button id="medium" onclick="medium()">MEDIUM</button>
+            <button id="hard" onclick="hard()">HARD</button>
+        </div>
+        <div id="inputs">
+            <input id="ans" placeholder="HERE">
+            <button id="submit" onclick="submit()">SUBMIT</button>
+        </div>
+    </div>
+
+    <script>
+        let mode='';
+        let difficulty='';
+        let state='prestart';
+        let ques= document.getElementById('remembertext')
+
+        function sent(){
+            mode='sentence';
+            state='difficultyselect';
+            checks();
+        }
+        function randombut(){
+            state='difficultyselect'
+            mode='random';
+            checks();
+        }
+        function easy(){
+            difficulty=3;
+            state='textshow';
+            checks();
+
+        }
+        function medium(){
+            state='textshow'
+            difficulty=2
+            checks();
+
+        }
+        function hard(){
+            state='textshow'
+            difficulty=1;
+            checks();
+
+        }
+
+        function checks(){
+            if (state=='difficultyselect'){
+                document.getElementById('announce').innerHTML= 'SELECT DIFFICULTY: '
+                document.getElementById('typebutton').style.display= 'none';
+                document.getElementById('difficultybut').style.display= 'flex';
+            }
+            if (state=='textshow'){
+                document.getElementById('difficultybut').style.display= 'none';
+                document.getElementById('announce').innerHTML= 'REMEMBER THE FOLLOWING: '
+                ques.innerHTML
+            }
+            
+        }
+    </script>
+</body>
+</html>
