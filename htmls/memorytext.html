@@ -118,19 +118,22 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import fuzzball from 'https://cdn.jsdelivr.net/npm/fuzzball@2.2.6/+esm';
         let mode='';
         let difficulty='';
         let state='prestart';
         let ques= document.getElementById('remembertext')
         let textq='';
+        let show='';
+        let accuracy = 0;
 
         async function randomword(){
             try{
                 const json1 = await fetch(`https://random-word-api.herokuapp.com/word?diff=${difficulty}&number=5`)
                 const words = await json1.json();
                 let i=0
-                let show=''
+                show=''
                 while (i!=words.length){
                     show= show+' '+ words[i]
                     i+=1;
@@ -140,34 +143,35 @@
                 console.log('COULDNT FETCH')
             }
         }
-        function sent(){
+        document.getElementById('sentbut').addEventListener('click', function sent(){
             mode='sentence';
             state='difficultyselect';
             checks();
-        }
-        function randombut(){
-            state='difficultyselect'
+        })
+        document.getElementById('random').addEventListener('click',function randombut(){
+            state='difficultyselect';
             mode='random';
+            alert('check')
             checks();
-        }
-        function easy(){
+        })
+        document.getElementById('easy').addEventListener('click',function easy(){
             difficulty=2;
             state='textshow';
             checks();
 
-        }
-        function medium(){
+        })
+        document.getElementById('medium').addEventListener('click',function medium(){
             state='textshow'
             difficulty=3
             checks();
 
-        }
-        function hard(){
+        })
+        document.getElementById('hard').addEventListener('click',function hard(){
             state='textshow'
             difficulty=4;
             checks();
 
-        }
+        })
 
         function checks(){
             if (state=='difficultyselect'){
@@ -197,6 +201,16 @@
         function final(){
             ques.style.display= 'none';
             document.getElementById('announce').innerHTML= 'WRITE WHAT YOU REMEMBER';
+            document.getElementById('timer').style.display='none';
+            document.getElementById('inputs').style.display='flex'
+        }
+
+        function submit(){
+            ans=document.getElementById('ans').value;
+
+            accuracy = fuzzball.ratio(show,ans);
+            alert(accuracy)
+
         }
     </script>
 </body>
