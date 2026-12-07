@@ -6,14 +6,16 @@ body {
 body{
     margin:0 0 0 0;
     padding: 0 0 0 0;
+    background-color: #0b1021;
 }
 #logo{
-    background-color: cyan;
-    color: #1e1b2e;
+    background-color: #3b0a6e;
+    color: #ffdd00;
     font-weight: bolder;
     font-size: 25px;
     text-align: center;
 }
+
 #g1img{
     height:80px;
     width:80px;
@@ -28,4 +30,38 @@ body{
 #mainblock{
     gap:20px;
     display: flex;
+}
+
+.game{
+    border-radius: 8px;
+    background-color: #162249;
+    width: 30vw;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #f0f4ff ;
+    transition: 0.1s all ease-in-out;
+    border-style: solid;
+    border-width: 3px;
+    border-color: #00f5ff;
+    box-shadow: 0 0 20px rgba(0,245,245,0.3);
+    height: calc(100% + 15px)
+}
+
+.game:hover{
+    transform: scale(1.1);
+}
+
+a{
+    color: inherit;
+    text-decoration: none;
+}
+
+.game img{
+    margin-bottom: 10px;
+    margin-top: 4px;
+}
+
+#game3 img{
+    background-color: white;
 }
