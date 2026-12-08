@@ -83,7 +83,7 @@
         #remembertext{
             color:whitesmoke;
             font-size: 14px;
-            text-align:left;
+            text-align:center;
             text-transform: uppercase;
             font-weight: bold;
         }
@@ -95,6 +95,29 @@
         #timer{
             margin-top: 10px;
         }
+        #evaluation{
+            display:none;
+            flex-direction: column;
+            color:whitesmoke;
+            font-size: 15px;
+            font-weight: bold;
+            gap: 10px;
+        }
+        #score{
+            display:flex;
+            text-align: center;
+        }
+        #evalbut{
+            display:flex;
+            flex-direction: row;
+            gap: 10px;
+            align-items: center;
+            text-align: center;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
     </style>
 </head>
 <body>
@@ -103,6 +126,15 @@
         <div id="announce">SELECT MODE: </div>
         <div id="remembertext"></div>
         <div id="timer"></div>
+        <div id="evaluation">
+            <div id="question"></div>
+            <div id="answer"></div>
+            <div id="score"></div>
+            <div id="evalbut">
+                <button id="replay"><a href='memorytext.html'>REPLAY</a></button>
+                <button id="home"><a href='../index.html'>HOME</a></button>
+            </div>
+        </div>
         <div id="typebutton">
             <button id='sentbut' onclick="sent()">SENTENCE</button>
             <button id='random' onclick="randombut()">RANDOM WORDS</button>
@@ -119,7 +151,7 @@
     </div>
 
     <script type="module">
-        import fuzzball from 'https://cdn.jsdelivr.net/npm/fuzzball@2.2.6/+esm';
+        import * as fuzzball from 'https://cdn.jsdelivr.net/npm/fuzzball@2.2.6/+esm';
         let mode='';
         let difficulty='';
         let state='prestart';
@@ -127,6 +159,7 @@
         let textq='';
         let show='';
         let accuracy = 0;
+        let ans='';
 
         async function randomword(){
             try{
@@ -143,6 +176,17 @@
                 console.log('COULDNT FETCH')
             }
         }
+        async function sentence(){
+            try{
+                const json1 = await fetch('https://dummyjson.com/quotes/random')
+                const json2= await json1.json();
+                show= json2.quote;
+                ques.innerHTML = show;
+            }
+            catch(error){
+                alert('error, refresh website')
+            }
+        }
         document.getElementById('sentbut').addEventListener('click', function sent(){
             mode='sentence';
             state='difficultyselect';
@@ -151,7 +195,6 @@
         document.getElementById('random').addEventListener('click',function randombut(){
             state='difficultyselect';
             mode='random';
-            alert('check')
             checks();
         })
         document.getElementById('easy').addEventListener('click',function easy(){
@@ -183,34 +226,54 @@
                 document.getElementById('difficultybut').style.display= 'none';
                 document.getElementById('announce').innerHTML= 'REMEMBER THE FOLLOWING: ';
                 ques.innerHTML= 'Loading, please wait'
-                randomword();
-
+                if (mode=='random'){
+                    randomword();
+                }
+                if (mode=='sentence'){
+                    sentence();
+                }
+                state='final'
                 let seconds=Math.floor(20/difficulty)+3;
-                const countdown = setInterval(() => {
-                    seconds--;
-                    document.getElementById('timer').innerHTML= seconds
-                    if (seconds<0){
-                        state='input';
-                        final();
-                    }
-                }, 1000);
+                    const countdown = setInterval(() => {
+                        if (ques.innerHTML!= 'Loading, please wait'){
+                            seconds--;
+                            
+                            document.getElementById('timer').innerHTML= seconds
+                            if (seconds<0){
+                                final();
+                            }
+                        }
+                    }, 1000);
             }
             
         }
 
         function final(){
-            ques.style.display= 'none';
-            document.getElementById('announce').innerHTML= 'WRITE WHAT YOU REMEMBER';
-            document.getElementById('timer').style.display='none';
-            document.getElementById('inputs').style.display='flex'
+            if (state=='final'){
+                ques.style.display= 'none';
+                document.getElementById('announce').innerHTML= 'WRITE WHAT YOU REMEMBER';
+                document.getElementById('timer').style.display='none';
+                document.getElementById('inputs').style.display='flex'
+                state='evaluate'
+            }
         }
 
-        function submit(){
+        document.getElementById('submit').addEventListener('click',function submit(){
             ans=document.getElementById('ans').value;
 
             accuracy = fuzzball.ratio(show,ans);
-            alert(accuracy)
+            checkscreen();
 
+        })
+
+        function checkscreen(){
+            document.getElementById('inputs').style.display= 'none';
+            document.getElementById('evaluation').style.display= 'flex';
+            document.getElementById('announce').innerHTML= 'EVALUATION: ';
+            document.getElementById('question').innerHTML= 'TO REMEMBER: '+show;
+            document.getElementById('answer').innerHTML= 'ANSWER: ' +ans;
+            document.getElementById('score').innerHTML= 'Score: '+ accuracy +'%';
+            
         }
     </script>
 </body>
