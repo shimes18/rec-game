@@ -4,8 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dot Count</title>
+    <style>
+        body{
+            margin:0;
+            padding: 0;
+        }
+        #header{
+            background-color: #0b1021;
+            color: limegreen;
+            font-size: 30px;
+            font-weight: bolder;
+            text-align: center;
+        }
+        #game{
+            background-color: #3b0a6e;
+            height: 95vh;
+            display:flex;   
+            align-items: center;   
+            flex-direction: column;   
+            position: relative;
+            overflow: hidden;
+        }
+        #announce{
+            color: whitesmoke;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 35vh;
+            justify-content: center;
+        }
+        #timer{
+            color:whitesmoke;
+            font-size: 10px;
+            
+        }
+        .dot{
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: limegreen;
+            border-radius: 50%;
+        }
+    </style>
 </head>
 <body>
     <div id="header">Dot Count</div>
+    <div id="game">
+        <div id="hs"></div>
+        <div id="announce">Click anywhere to continue</div>
+        <div id="timer"></div>
+    </div>
+
+    <script>
+        const game= document.getElementById('game')
+        const announce = document.getElementById('announce')
+        let seconds=5;
+        const timerh = document.getElementById('timer')
+        let ans=0;
+
+        game.addEventListener('click',function(){
+            announce.innerHTML='WAIT!!'
+            const timer = setInterval(()=>{
+                if (seconds>=0){
+                    timerh.innerHTML = seconds;
+                    seconds--;
+                }
+                else{
+                    dotgen()
+                }
+            },1000);
+        })
+
+        function dotgen(){
+            ans=Math.floor(Math.random()*70)+10;
+            const dotsize=10
+            for (let i=0;i<ans;i++){
+                const dot = document.createElement('div')
+                dot.classList.add('dot')
+
+                dot.style.left = '${Math.floor(Math.random()*(game.clientWidth - dotsize))}px'
+                dot.style.top = '${Math.floor(Math.random()*(game.clientHeight - dotsize))}px'
+
+                game.appendChild(dot);
+            }
+        }
+    </script>
 </body>
 </html>
