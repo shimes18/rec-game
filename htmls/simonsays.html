@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Says</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        #nav{
+            background-color: #3b0a6e;
+            color: limegreen;
+            font-weight: bold;
+            font-size: 25px;
+            text-align: center;
+        }
+        #game{
+            height: 95vh;
+            background-color: #0B1021;
+        }
+        .block{
+            background-color: whitesmoke;
+            height: 15vh;
+            width: 15vh;
+
+        }
+        #blocks{
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15vh;
+        }
+        #row1,#row2,#row3{
+            display: flex;
+            flex-direction: column;
+            gap:10px;
+        }
+        #hs{
+            color:whitesmoke;
+            font-weight: bold;
+            font-size: 30px;
+            text-align: center;
+        }
+        button{
+            background-color: limegreen;
+            color:whitesmoke;
+            font-weight: bold;
+            border-style: none;
+            font-size: 25px;
+            border-radius: 4px;
+            margin-top: 8px;
+            transition: all ease-in-out 0.1s;
+        }
+        button:hover{
+            background-color: whitesmoke;
+            color:limegreen;
+            transform: scale(1.1);
+        }
+        #start{
+            margin-left: 44vw;
+        }
+    </style>
+</head>
+<body>
+    <div id="nav">Simon Says</div>
+    <div id="game">
+        <div id="hs">Score: 0</div>
+        <div id="blocks">
+            <div id="row1">
+                <div id='b1' class="block"></div>
+                <div id='b2' class="block"></div>
+                <div id='b3' class="block"></div>
+            </div>
+            <div id="row2">
+                <div id='b4' class="block"></div>
+                <div id='b5' class="block"></div>
+                <div id='b6' class="block"></div>
+            </div>
+            <div id="row3">
+                <div id='b7' class="block"></div>
+                <div id='b8' class="block"></div>
+                <div id='b9' class="block"></div>
+            </div>
+        </div>
+        <button id="start">Start</button>
+    </div>
+    <script>
+        const statbut = document.getElementById('start')
+
+
+        startbut.addEventListener
+    </script>
+</body>
+</html>
