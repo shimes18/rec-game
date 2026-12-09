@@ -5,19 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dot Count</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
         body{
             margin:0;
             padding: 0;
         }
         #header{
-            background-color: #0b1021;
+            background-color: #3b0a6e;
             color: limegreen;
             font-size: 30px;
             font-weight: bolder;
             text-align: center;
         }
         #game{
-            background-color: #3b0a6e;
+            background-color: #0b1021;
             height: 95vh;
             display:flex;   
             align-items: center;   
@@ -65,7 +70,35 @@
             flex-direction: column;
             align-items: center;
             gap:10px;
-            background-color: #3b0a6e;
+        }
+        #ans{
+            background-color: #0b1021;
+            border-style: none;
+            font-weight: bold;
+            text-align: center;
+            font-size: 15px;
+            color: whitesmoke;
+        }
+        #eval{
+            color: whitesmoke;
+            text-align: center;
+            display:none;
+            flex-direction: column;
+            font-weight: bold;
+            font-size: 20px;            
+            margin-top: -4vh;
+        }
+    
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        #evalbut{
+            display: flex;
+            flex-direction: row;
+            align-self: center;
+            align-items: center;
+
         }
     </style>
 </head>
@@ -84,12 +117,21 @@
             <input id="ans" placeholder="10">
             <button id="submit">SUBMIT</button>
         </div>
+        <div id="eval">
+            <div id="actual"></div>
+            <div id="answered"></div>
+            <div id="score"></div>
+            <div id="evalbut">
+                <button id="home"><a href='../index.html'>Home</a></button>
+                <button id="replay"><a href='dotcount.html'>Replay</a></button>
+            </div>
+        </div>
     </div>
 
     <script>
         const game= document.getElementById('game')
         const announce = document.getElementById('announce')
-        let seconds=5;
+        let seconds=3;
         let diff=0;
         const timerh = document.getElementById('timer')
         let ans=0;
@@ -149,9 +191,20 @@
                 game.appendChild(dot);
             }
             setTimeout(()=>{
+                document.querySelectorAll('.dot').forEach(dot => dot.remove())
+                announce.innerHTML = 'How many dots did you see?'
                 document.getElementById('inputs').style.display='flex';
             },5000)
         }
+        document.getElementById('submit').addEventListener('click',function(){
+            announce.innerHTML='';
+            let given=document.getElementById('ans').value;
+            document.getElementById('inputs').style.display='none'
+            document.getElementById('eval').style.display='flex';
+            document.getElementById('actual').innerHTML = 'Actual number was: ' + ans;
+            document.getElementById('answered').innerHTML= 'Answered was: ' + given;
+            document.getElementById('score').innerHTML = 'You were off by '+ Math.abs(ans-given);
+        })
     </script>
 </body>
 </html>
