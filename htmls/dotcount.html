@@ -31,6 +31,7 @@
             font-size: 20px;
             margin-top: 35vh;
             justify-content: center;
+            margin-bottom: 10px;
         }
         #timer{
             color:whitesmoke;
@@ -44,48 +45,112 @@
             background-color: limegreen;
             border-radius: 50%;
         }
+        button{
+            background-color: limegreen;
+            color: white;
+            border-style: none;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all ease-in-out 0.1s;
+            margin-right: 5px;
+        }
+        button:hover{
+            background-color: whitesmoke;
+            color:limegreen;
+            transform: scale(1.2);
+        }
+        #inputs{
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap:10px;
+            background-color: #3b0a6e;
+        }
     </style>
 </head>
 <body>
     <div id="header">Dot Count</div>
     <div id="game">
         <div id="hs"></div>
-        <div id="announce">Click anywhere to continue</div>
+        <div id="announce">Select difficulty</div>
+        <div id="diff">
+            <button id="easy">EASY</button>
+            <button id="medium">MEDIUM</button>
+            <button id="hard">HARD</button>
+        </div>
         <div id="timer"></div>
+        <div id="inputs">
+            <input id="ans" placeholder="10">
+            <button id="submit">SUBMIT</button>
+        </div>
     </div>
 
     <script>
         const game= document.getElementById('game')
         const announce = document.getElementById('announce')
         let seconds=5;
+        let diff=0;
         const timerh = document.getElementById('timer')
         let ans=0;
+        const easy= document.getElementById('easy')
+        const medium= document.getElementById('medium')
+        const hard= document.getElementById('hard')
+        let state='diff'
+
+        easy.addEventListener('click', function(){
+            diff=10;
+            announce.innerHTML = 'CLICK ANYWHERE TO START';
+            document.getElementById('diff').style.display='none';
+            state='wait'
+        })
+        hard.addEventListener('click', function(){
+            diff=35;
+            state='wait'
+            announce.innerHTML = 'CLICK ANYWHERE TO START';
+            document.getElementById('diff').style.display='none';
+        })
+        medium.addEventListener('click', function(){
+            state='wait'
+            diff=20;
+            announce.innerHTML = 'CLICK ANYWHERE TO START';
+            document.getElementById('diff').style.display='none';
+        })
 
         game.addEventListener('click',function(){
-            announce.innerHTML='WAIT!!'
-            const timer = setInterval(()=>{
-                if (seconds>=0){
-                    timerh.innerHTML = seconds;
-                    seconds--;
-                }
-                else{
-                    dotgen()
-                }
-            },1000);
+            if (state=='wait'){
+                announce.innerHTML='WAIT!!'
+                const timer = setInterval(()=>{
+                    if (seconds>=0){
+                        timerh.innerHTML = seconds;
+                        seconds--;
+                    }
+                    else if (seconds==-1){
+                        state='dotshow'
+                        dotgen()
+                        seconds--
+                        announce.innerHTML='';
+                        timerh.innerHTML='';
+                    }
+                },1000);
+            }
         })
 
         function dotgen(){
-            ans=Math.floor(Math.random()*70)+10;
+            ans=Math.floor(Math.random()*30)+diff;
             const dotsize=10
             for (let i=0;i<ans;i++){
                 const dot = document.createElement('div')
                 dot.classList.add('dot')
 
-                dot.style.left = '${Math.floor(Math.random()*(game.clientWidth - dotsize))}px'
-                dot.style.top = '${Math.floor(Math.random()*(game.clientHeight - dotsize))}px'
+                dot.style.left = `${Math.floor(Math.random()*(game.clientWidth - 10))}px`
+                dot.style.top = `${Math.floor(Math.random()*(game.clientHeight - 10))}px`
 
                 game.appendChild(dot);
             }
+            setTimeout(()=>{
+                document.getElementById('inputs').style.display='flex';
+            },5000)
         }
     </script>
 </body>
