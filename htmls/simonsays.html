@@ -91,10 +91,41 @@
         <button id="start">Start</button>
     </div>
     <script>
-        const statbut = document.getElementById('start')
+        const startbut = document.getElementById('start')
+        let score=0;
+        let ans=[];
+        let state='prestart'
+        let given=[]
 
+        startbut.addEventListener('click',function(){
+            state='start'
+            startbut.style.display='none';
+            numgen()
+        })
+        function numgen(){
+            num= Math.floor(Math.random()*9)+1;
+            ans.push(num)
+            alert(ans)
+            light()
+        }
 
-        startbut.addEventListener
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve,ms))
+        async function light(){
+            for (let i=0;i<ans.length;i++){
+                document.getElementById(`b${ans[i]}`).style.backgroundColor = 'limegreen'
+                await sleep(1000)
+                document.getElementById(`b${ans[i]}`).style.backgroundColor = 'white'
+            }
+        }
+
+        const selectbut = document.querySelectorAll('.block')
+        selectbut.forEach(button => {
+            selectbut.addEventListener('click', function(e){
+                selected= e.currentTarget;
+                given.push(selected)
+                alert(given)
+            })
+        })
     </script>
 </body>
 </html>
