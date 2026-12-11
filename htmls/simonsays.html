@@ -96,6 +96,9 @@
         let ans=[];
         let state='prestart'
         let given=[]
+        let a=0;
+        let game= document.getElementById('game')
+        let highest = Number(localStorage.getItem('simonsayshigh')) || 0;
 
         startbut.addEventListener('click',function(){
             state='start'
@@ -105,7 +108,6 @@
         function numgen(){
             num= Math.floor(Math.random()*9)+1;
             ans.push(num)
-            alert(ans)
             light()
         }
 
@@ -113,17 +115,55 @@
         async function light(){
             for (let i=0;i<ans.length;i++){
                 document.getElementById(`b${ans[i]}`).style.backgroundColor = 'limegreen'
-                await sleep(1000)
+                await sleep(500)
                 document.getElementById(`b${ans[i]}`).style.backgroundColor = 'white'
+                await sleep(100)
             }
         }
 
         const selectbut = document.querySelectorAll('.block')
         selectbut.forEach(button => {
-            selectbut.addEventListener('click', function(e){
-                selected= e.currentTarget;
-                given.push(selected)
-                alert(given)
+            button.addEventListener('click',async function(e){
+                if (state=='start'){
+                    selected= e.currentTarget.id.substring(1);
+                    given.push(selected);
+                    const blockselect= e.currentTarget
+                    blockselect.style.backgroundColor='orange';
+                    await sleep(500);
+                    blockselect.style.backgroundColor='whitesmoke';
+
+                    if (given[a]==ans[a]){
+                        if (given.length==ans.length){
+                            a=0;
+                            numgen()
+                            given=[]
+                            score++;
+                            document.getElementById('hs').innerHTML ='Score: '+ score;
+                        }
+                        else{
+                            a++;
+                        }
+                    }
+                    else{
+                        if (score>highest){
+                            localStorage.setItem('simonsayshigh',String(score))
+                        }
+                        ans=[]
+                        given=[]
+                        a=0
+                        score=0;
+                        document.getElementById('hs').innerHTML ='Score: '+ score;
+                        game.style.backgroundColor='red'
+                        document.getElementById('blocks').style.display='none'
+                        
+                        await sleep(600)
+                        document.getElementById('blocks').style.display='flex'
+                        startbut.style.display='flex'
+                        game.style.backgroundColor = '#0B1021'
+
+                        
+                        alert(Number(localStorage.getItem('simonsayshigh')))
+                        }    }
             })
         })
     </script>
