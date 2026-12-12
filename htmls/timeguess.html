@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time guess</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        body {
+          font-family: 'Montserrat', sans-serif;
+        }
+        body{
+            margin:0;
+            padding:0;
+            background-color: #0b1021;
+            height: 100vh;
+        }
+        #header{
+            background-color:#3b0a6e ;
+            color: limegreen;
+            text-align: center;
+            font-weight: bold;
+            font-size: 30px;
+        }
+        button{
+            border-style: none;
+            background-color: limegreen;
+            color: whitesmoke;
+            font-weight: bolder;
+            font-size: 20px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            transition: all ease-in-out 0.1s;
+        }
+        button:hover{
+            transform: scale(1.2);
+            background-color: whitesmoke;
+            color: limegreen;
+        }
+        #start{
+            margin-top: 35vh;
+            margin-left: 45vw;
+        }
+        #game{
+            display: flex;
+        }
+        #timer{
+            color:whitesmoke;
+            font-weight: bold;
+            margin-left: 49vw;
+            margin-top: 40vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">Time Guess</div>
+    <div id="game">
+        <div id="score"></div>
+        <div id="announce"></div>
+        <div id="timer">3</div>
+        <button id="start">Start</button> 
+    </div>
+    <script>
+        const button = document.getElementById('start')
+        let state='prestart'
+        const timerh= document.getElementById('timer')
+        timerh.style.display='none'
+        let timer=3;
+        let ans=0;
+        let given=0;
+        const game= document.body
+
+        button.addEventListener('click',function(){
+            timerh.style.display='block'
+            button.style.display='none'
+            
+                setInterval(()=>{
+                    if (timer>0){
+                        timer--;
+                        timerh.innerHTML=timer
+                    }
+                    else{
+                        change();
+                    }
+                },1000)
+            
+        })
+
+        function change(){
+            ans= Math.floor(Math.random()*5000)+1000;
+            setTimeout(()=>{
+                timerh.style.display='none'
+                game.style.backgroundColor='red'
+            },ans)
+        }
+    </script>
+</body>
+</html>
