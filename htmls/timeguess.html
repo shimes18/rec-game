@@ -40,10 +40,13 @@
         }
         #start{
             margin-top: 35vh;
-            margin-left: 45vw;
+            margin-left: 5vw;
+            align-self: center;
         }
         #game{
             display: flex;
+            flex-direction: column;
+            color: whitesmoke;
         }
         #timer{
             color:whitesmoke;
@@ -51,15 +54,40 @@
             margin-left: 49vw;
             margin-top: 40vh;
         }
+        #answers{
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        #announce{
+            margin-top: 35vh;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        input{
+            background-color: #0b1021;
+            border-style: none;
+            color: whitesmoke;
+            height: 30px;
+        }
+        input::placeholder{
+            text-align: center;
+        }
     </style>
 </head>
 <body>
     <div id="header">Time Guess</div>
     <div id="game">
         <div id="score"></div>
-        <div id="announce"></div>
+        <div id="announce">How long did it flash?</div>
+        <div id="answers">
+            <input id="ans" placeholder="5">
+            <button id="submit">SUBMIT</button>
+        </div>
         <div id="timer">3</div>
-        <button id="start">Start</button> 
+        <button id="start">Start</button>
+         
     </div>
     <script>
         const button = document.getElementById('start')
@@ -70,18 +98,23 @@
         let ans=0;
         let given=0;
         const game= document.body
+        const submit=document.getElementById('submit')
+
 
         button.addEventListener('click',function(){
             timerh.style.display='block'
             button.style.display='none'
             
-                setInterval(()=>{
+                const name=setInterval(()=>{
                     if (timer>0){
                         timer--;
                         timerh.innerHTML=timer
+                        if (timer==0){
+                            change()
+                        }
                     }
                     else{
-                        change();
+                        clearInterval(name)
                     }
                 },1000)
             
@@ -89,11 +122,22 @@
 
         function change(){
             ans= Math.floor(Math.random()*5000)+1000;
+            timerh.style.display='none'
+            game.style.backgroundColor='red'
             setTimeout(()=>{
-                timerh.style.display='none'
-                game.style.backgroundColor='red'
+                game.style.backgroundColor='#0b1021'
+                document.getElementById('answers').style.display='flex'
+                document.getElementById('announce').style.display='block'
             },ans)
+
         }
+
+        submit.addEventListener('click',function(){
+            document.getElementById('answers').style.display='none'
+            given= document.getElementById('ans').value
+            ans = Math.floor(ans/100)/10
+            document.getElementById('announce').innerHTML='You were off by: '+ Math.abs(given-ans)+ 's<br> Your answer: '+ given + 's<br> Actual answer: '+ ans +'s';
+        })
     </script>
 </body>
 </html>
