@@ -11,19 +11,19 @@
             font-family: 'Montserrat', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #0b1021;
+            background-color: beige;
             height: 100vh;
         }
 
         #header{
-            background-color: #3b0a6e;
-            color: limegreen;
+            background-color: white;
+            color: olive;
             font-weight: bold;
             text-align: center;
             font-size: 25px;
         }
         #game{
-            color: whitesmoke;
+            color: olive;
             direction: flex;
             flex-direction: column;
             align-items: center;
@@ -33,8 +33,8 @@
             text-align: center;
         }
         button{
-            background-color: limegreen;
-            color: whitesmoke;
+            background-color: olive;
+            color: beige;
             font-weight:bold;
             font-size: 20px;
             border-style: none;
@@ -42,9 +42,12 @@
             transition: all ease-in-out 0.1s;
         }
         button:hover{
-            background-color: whitesmoke;
-            color: limegreen;
-            transform: scale(1.2)
+            background-color: beige;
+            color: olive;
+            transform: scale(1.2);
+            border-style: solid;
+            border-width: 2px;
+            border-color: olive;
         }
         #start{
             margin-left: 40vw;
@@ -56,19 +59,32 @@
         #game{
             height: 95vh;
         }
+        #eval{
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+        a{
+            color: inherit;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
     <div id="header">AIM TRAINER</div>
     <div id="game">
-        <div id='score'>Score: </div>
-        <div id="timer">Time: </div>
+        <div id='score'>Score: 0</div>
+        <div id="timer">Time: 0</div>
         <div id="announce">CLICK 'START' BUTTON TO START</div>
-        <button id="start">START</button>
+        <br><button id="start">START</button>
         <div id="eval">
             <div id="cps"></div>
             <div id="phs"></div>
             <div id="ns"></div>
+            <div id="uns"></div>
+            <br>
+            <button id="home"><a href='../index.html'>Home</a></button>
+            <button id="replay"><a href='aim.html'>Replay</a></button>
         </div>
     </div>
 
@@ -80,17 +96,19 @@
         const scoreh= document.getElementById('score')
         let time=0;
         const timerh = document.getElementById('timer')
+        let pscore = localStorage.getItem('aimscore') || 0
 
         start.addEventListener('click', function(){
             start.style.display='none';
-            announce.innerHTML='Click R to end!'
+            announce.innerHTML=''
             circlegen()
             const timerinterval = setInterval(()=>{
                 time++;
                 timerh.innerHTML= 'Time: '+ (time/10);
                 if (time/10>60){
                     clearInterval(timerinterval)
-                    state=''
+                    state='end'
+                    endgame();
                 }
             },100)
         })
@@ -105,19 +123,23 @@
             dot.style.position='absolute'
             dot.style.left= `${Math.floor(Math.random()*(window.innerWidth-size))}px`
             dot.style.top= `${Math.floor(Math.random()*(window.innerHeight))}px`
-            dot.style.backgroundColor='whitesmoke'
+            dot.style.backgroundColor='olive'
             dot.style.borderRadius='50%'
             document.getElementById('game').appendChild(dot)
 
             dot.addEventListener('click',function(){
-                dot.remove()
-                announce.innerHTML=''
-                score++;
-                clicked();
-                while(document.querySelectorAll('.dot').length<Math.floor(score/10)+1){
-                    circlegen();
+                if (state!='end'){
+                    dot.remove()
+                    announce.innerHTML=''
+                    score++;
+                    clicked();
+                    while(document.querySelectorAll('.dot').length<Math.floor(score/10)+1){
+                        circlegen();
+                    }
                 }
-                
+                else{
+                    dot.remove();
+                }
             })
         }
         function clicked(){
@@ -125,14 +147,21 @@
             circlegen();
         }
 
-        document.addEventListener('keydown', (event)=>{
-            if (event.key.toLowerCase() === 'r' ){
-                endgame();
-            }
-        })
 
         function endgame(){
             document.querySelectorAll('.dot').forEach(dot => dot.remove());
+            announce.innerHTML='GAME FINISHED! OVERVIEW: '
+            timerh.innerHTML=''
+            scoreh.innerHTML=''
+            document.getElementById('cps').innerHTML= 'Your target shot per second was: ' + (score/60).toString().slice(0,5);
+            document.getElementById('phs').innerHTML= 'Your Highscore was: ' + pscore;
+            document.getElementById('ns').innerHTML= 'Your current score is: ' + score;
+            document.getElementById('eval').style.display='block'
+
+            if (score>pscore){
+                document.getElementById('uns').innerHTML='Your highscore was updated'
+                localStorage.setItem('aimscore',score)
+            }
         }
     </script>
 </body>
