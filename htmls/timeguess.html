@@ -74,6 +74,19 @@
         input::placeholder{
             text-align: center;
         }
+        #buttons{
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            align-self: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        a{
+            color:whitesmoke;
+            text-decoration: none;
+
+        }
     </style>
 </head>
 <body>
@@ -82,12 +95,15 @@
         <div id="score"></div>
         <div id="announce">How long did it flash?</div>
         <div id="answers">
-            <input id="ans" placeholder="5">
+            <input id="ans" placeholder="5.31">
             <button id="submit">SUBMIT</button>
         </div>
         <div id="timer">3</div>
         <button id="start">Start</button>
-         
+        <div id="buttons">
+            <button id="home"><a href='../index.html'>HOME</a></button>
+            <button id="replay"><a href='timeguess.html'>REPLAY</a></button>
+        </div>
     </div>
     <script>
         const button = document.getElementById('start')
@@ -135,8 +151,9 @@
         submit.addEventListener('click',function(){
             document.getElementById('answers').style.display='none'
             given= document.getElementById('ans').value
-            ans = Math.floor(ans/100)/10
-            document.getElementById('announce').innerHTML='You were off by: '+ Math.abs(given-ans)+ 's<br> Your answer: '+ given + 's<br> Actual answer: '+ ans +'s';
+            document.getElementById('buttons').style.display='flex';
+            ans = Math.floor(ans/10)/100
+            document.getElementById('announce').innerHTML='You were off by: '+ Math.abs(given-ans).toString().slice(0,4)+ 's<br> Your answer: '+ given + 's<br> Actual answer: '+ ans +'s';
         })
     </script>
 </body>
