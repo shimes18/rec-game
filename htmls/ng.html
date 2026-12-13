@@ -9,19 +9,19 @@
             padding: 0;
             margin: 0;
             font-size: 5vh;
-            background-color: black;
+            background-color: beige;
         }
         #game{
             min-height: 70vh;
             width: 80vw;
             margin-left: 10vw;
             margin-top: 10vh;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: whitesmoke;
+            background-color: rgba(211, 194, 194, 0.3);
+            color: olive;
             display:flex;
             flex-direction: column;
             gap:40px;
-            border-color: whitesmoke;
+            border-color:olive;
             border-width: 2px;
             border-radius: 8px;
             border-style: solid;
@@ -35,8 +35,8 @@
         button{
             width:60px;
             align-self: center;
-            background-color: limegreen;
-            color: whitesmoke;
+            background-color: olive;
+            color:beige;
             border: 0px;
             border-radius: 7px;
             font-weight: bold;
@@ -46,12 +46,11 @@
         }
         button:hover, #hint:hover{
             font-size: 25px;
-            background-color: limegreen;
-            background-color: whitesmoke;
-            color:limegreen;
+            background-color: beige;
+            color:olive;
             border-width: 10px;
-            box-shadow: 0 0 5px limegreen ;
-            border-color: whitesmoke;
+            box-shadow: 0 0 5px olive;
+            border-color: olive;
         }
         #inp{
             width: 60%;
@@ -60,11 +59,11 @@
         #logo{
             margin-top: 20px;
             align-self: center;
-            color: limegreen;
+            color: olive;
         }
         #cans{
             margin-top: -40px;
-            color:lime;
+            color:limegreen;
             display:none;
         }
         #ans{
@@ -89,7 +88,7 @@
         #hintdiv{
             margin-top: -30px;
             font-size: 10px;
-            color: whitesmoke;
+            color: olive;
             align-self: center;
         }
         #re{
@@ -126,7 +125,6 @@
         let a=0
         function check(){
             a+=1
-            alert(num)
             ans=document.getElementById('inp').value;
             if (ans==num){
                 document.getElementById('cans').innerText= ans + '✅'

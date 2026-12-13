@@ -13,18 +13,18 @@
             padding: 0;
         }
         #nav{
-            background-color: #3b0a6e;
-            color: limegreen;
+            background-color: whitesmoke;
+            color: black;
             font-weight: bold;
             font-size: 25px;
             text-align: center;
         }
         #game{
             height: 95vh;
-            background-color: #0B1021;
+            background-color:beige;
         }
         .block{
-            background-color: whitesmoke;
+            background-color: navy;
             height: 15vh;
             width: 15vh;
 
@@ -42,14 +42,14 @@
             gap:10px;
         }
         #hs{
-            color:whitesmoke;
+            color:olive;
             font-weight: bold;
             font-size: 30px;
             text-align: center;
         }
         button{
-            background-color: limegreen;
-            color:whitesmoke;
+            background-color:olive;
+            color: beige;
             font-weight: bold;
             border-style: none;
             font-size: 25px;
@@ -58,9 +58,11 @@
             transition: all ease-in-out 0.1s;
         }
         button:hover{
-            background-color: whitesmoke;
-            color:limegreen;
+            background-color:beige;
+            color:olive;
             transform: scale(1.1);
+            border-style: solid;
+
         }
         #start{
             margin-left: 44vw;
@@ -116,7 +118,7 @@
             for (let i=0;i<ans.length;i++){
                 document.getElementById(`b${ans[i]}`).style.backgroundColor = 'limegreen'
                 await sleep(500)
-                document.getElementById(`b${ans[i]}`).style.backgroundColor = 'white'
+                document.getElementById(`b${ans[i]}`).style.backgroundColor = 'navy'
                 await sleep(100)
             }
         }
@@ -130,7 +132,7 @@
                     const blockselect= e.currentTarget
                     blockselect.style.backgroundColor='orange';
                     await sleep(500);
-                    blockselect.style.backgroundColor='whitesmoke';
+                    blockselect.style.backgroundColor='navy';
 
                     if (given[a]==ans[a]){
                         if (given.length==ans.length){
@@ -159,10 +161,9 @@
                         await sleep(600)
                         document.getElementById('blocks').style.display='flex'
                         startbut.style.display='flex'
-                        game.style.backgroundColor = '#0B1021'
+                        game.style.backgroundColor = 'beige'
 
                         
-                        alert(Number(localStorage.getItem('simonsayshigh')))
                         }    }
             })
         })

@@ -17,7 +17,7 @@
             padding:0;
         }
         #title{
-            background-color: cyan;
+            background-color: whitesmoke;
             font-size: 30px;
             font-weight: bolder;
             text-align: center;
@@ -25,14 +25,14 @@
             align-self: center;
         }
         #game{
-            background-color: #1e1b2e ;
+            background-color: beige ;
             height: 80vh;
             display:flex;
             align-items: center;
             flex-direction: column;
         }
         #announce{
-            color: whitesmoke;
+            color: olive;
             text-align: center;
             font-weight: bolder;
             font-size: 30px;
@@ -40,7 +40,7 @@
             justify-content: center;
         }
         #stats{
-            color:whitesmoke;
+            color:olive;
             display:flex;
         }
     </style>
@@ -77,10 +77,11 @@
                 state='start';
                 time.innerHTML=' '
                 announce.innerHTML = 'Wait for background to turn green';
-                bg.style.backgroundColor= 'red';
+                bg.style.backgroundColor= '#E2725B';
+                announce.style.color='black'
 
                 setTimeout(()=>{
-                    bg.style.backgroundColor = 'lime';
+                    bg.style.backgroundColor = 'olive';
                     announce.style.color = '#000000';
                     announce.innerHTML= 'Click!!!';
                     counting='start';
@@ -95,11 +96,11 @@
     
 
         bg.addEventListener('click',function (){
-            if (bg.style.backgroundColor=='lime'){
+            if (bg.style.backgroundColor=='olive'){
                 timer= performance.now()-starttime;
-                bg.style.backgroundColor='#1e1b2e';
-                bg.style.color = 'whitesmoke';
-                announce.style.color = 'whitesmoke';
+                bg.style.backgroundColor='beige';
+                bg.style.color = 'olive';
+                announce.style.color = 'olive';
                 time.innerHTML=Math.floor(timer)+'ms';
                 announce.innerHTML='Click to start again';
                 state='prestart';

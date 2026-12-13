@@ -13,20 +13,20 @@
         body{
             margin:0;
             padding:0;
-            background-color: #0b1021;
+            background-color:beige;
             height: 100vh;
         }
         #header{
-            background-color:#3b0a6e ;
-            color: limegreen;
+            background-color:whitesmoke;
+            color: black;
             text-align: center;
             font-weight: bold;
             font-size: 30px;
         }
         button{
             border-style: none;
-            background-color: limegreen;
-            color: whitesmoke;
+            background-color: olive;
+            color: beige;
             font-weight: bolder;
             font-size: 20px;
             border-radius: 6px;
@@ -35,8 +35,11 @@
         }
         button:hover{
             transform: scale(1.2);
-            background-color: whitesmoke;
-            color: limegreen;
+            background-color:beige;
+            color: olive;
+            border-style: solid;
+            border-color: olive;
+            border-width: 2px;
         }
         #start{
             margin-top: 35vh;
@@ -46,10 +49,10 @@
         #game{
             display: flex;
             flex-direction: column;
-            color: whitesmoke;
+            color: olive;
         }
         #timer{
-            color:whitesmoke;
+            color:olive;
             font-weight: bold;
             margin-left: 49vw;
             margin-top: 40vh;
@@ -66,9 +69,9 @@
             display: none;
         }
         input{
-            background-color: #0b1021;
+            background-color:beige;
             border-style: none;
-            color: whitesmoke;
+            color: olive;
             height: 30px;
         }
         input::placeholder{
@@ -83,7 +86,7 @@
             gap: 10px;
         }
         a{
-            color:whitesmoke;
+            color:inherit;
             text-decoration: none;
 
         }
@@ -139,9 +142,9 @@
         function change(){
             ans= Math.floor(Math.random()*5000)+1000;
             timerh.style.display='none'
-            game.style.backgroundColor='red'
+            game.style.backgroundColor='olive'
             setTimeout(()=>{
-                game.style.backgroundColor='#0b1021'
+                game.style.backgroundColor='beige'
                 document.getElementById('answers').style.display='flex'
                 document.getElementById('announce').style.display='block'
             },ans)

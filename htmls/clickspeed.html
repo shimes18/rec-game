@@ -10,15 +10,15 @@
             padding: 0;
         }
         #logo{
-            background-color: aqua;
+            background-color: whitesmoke;
             font-weight: bold;
             text-align: center;
             font-size: 30px;
         }
         #game{
-            background-color: black;
+            background-color: beige;
             height: 90vh;
-            color: whitesmoke;
+            color: olive;
             display:flex;
             flex-direction: row;
         }
@@ -38,7 +38,7 @@
             align-self: center;
             text-align: center;
         }
-        #hs{
+        #hs,#timer{
             text-align: center;
             font-weight: bold;
         }
@@ -54,6 +54,7 @@
     <div id="game">
         <div id="cover">
             <div id="hs"></div>
+            <div id="timer">Time: 10s</div>
             <div id="announce">Click to start!!!</div>
             <div id="score"></div>
             <div id="announce2"></div>
@@ -70,17 +71,29 @@
         let hsc= localStorage.getItem('csths') || 0;
         hs.innerHTML= 'Highscore: ' +hsc;
         const announce2 = document.getElementById('announce2')
+        let time=100
 
         document.getElementById('game').addEventListener('click',function (){
             if (state=='prestart'){
                 announce.innerHTML= 'Start pressing!!!';
                 state='clickscreen';
+                announce2.innerHTML=''
                 setTimeout(()=>{
                     state='timeup'
                 },10000)
+                const timeinterval=setInterval(()=>{
+                    time--;
+                    document.getElementById('timer').innerHTML='Time: ' + (time/10)+'s';
+                    if (time<0){
+                        clearInterval(timeinterval)
+                        time=100
+                        timeup();
+                    }
+                },100)
             }
             if (state=='clickscreen'){
-                bg.style.backgroundColor= 'limegreen'
+                bg.style.backgroundColor= 'olive'
+                bg.style.color='beige'
                 click+=1;
                 score.innerHTML=click
 
@@ -89,14 +102,6 @@
                     hs.innerHTML= 'Highscore : '+ hsc;
                     localStorage.setItem('csths', hsc)
                 }
-            }
-
-            if (state=='timeup'){
-                bg.style.backgroundColor = 'red';
-                announce.innerHTML= 'TIME IS UP!!';
-                score.innerHTML= 'score: '+click
-                state='end'
-                announce2.innerHTML = 'Click to start again!'
             }
 
             if (state=='end'){
@@ -108,6 +113,15 @@
                 score.innerHTML=''
             }
         })
+
+        function timeup(){
+            bg.style.backgroundColor = 'red';
+            announce.innerHTML= 'TIME IS UP!!';
+            score.innerHTML= 'score: '+click
+            state='prestart'
+            click=0;
+            announce2.innerHTML = 'Click to start again!'
+        }
     </script>
 </body>
 </html>
