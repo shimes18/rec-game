@@ -12,6 +12,7 @@
             margin: 0;
             padding: 0;
             background-color: #0b1021;
+            height: 100vh;
         }
 
         #header{
@@ -52,6 +53,9 @@
             margin-top: 30vh;
             font-weight: bold;
         }
+        #game{
+            height: 95vh;
+        }
     </style>
 </head>
 <body>
@@ -61,6 +65,11 @@
         <div id="timer">Time: </div>
         <div id="announce">CLICK 'START' BUTTON TO START</div>
         <button id="start">START</button>
+        <div id="eval">
+            <div id="cps"></div>
+            <div id="phs"></div>
+            <div id="ns"></div>
+        </div>
     </div>
 
     <script>
@@ -69,11 +78,21 @@
         let state='prestart'
         let score=0;
         const scoreh= document.getElementById('score')
+        let time=0;
+        const timerh = document.getElementById('timer')
 
         start.addEventListener('click', function(){
             start.style.display='none';
-            announce.innerHTML=''
+            announce.innerHTML='Click R to end!'
             circlegen()
+            const timerinterval = setInterval(()=>{
+                time++;
+                timerh.innerHTML= 'Time: '+ (time/10);
+                if (time/10>60){
+                    clearInterval(timerinterval)
+                    state=''
+                }
+            },100)
         })
 
         function circlegen(){
@@ -85,20 +104,35 @@
             dot.style.width=`${size}px`
             dot.style.position='absolute'
             dot.style.left= `${Math.floor(Math.random()*(window.innerWidth-size))}px`
-            dot.style.top= `${Math.floor(Math.random()*(window.innerHeight-size))}px`
+            dot.style.top= `${Math.floor(Math.random()*(window.innerHeight))}px`
             dot.style.backgroundColor='whitesmoke'
             dot.style.borderRadius='50%'
-            document.body.appendChild(dot)
+            document.getElementById('game').appendChild(dot)
 
             dot.addEventListener('click',function(){
                 dot.remove()
+                announce.innerHTML=''
+                score++;
                 clicked();
+                while(document.querySelectorAll('.dot').length<Math.floor(score/10)+1){
+                    circlegen();
+                }
+                
             })
         }
         function clicked(){
-            score++;
             scoreh.innerHTML= 'Score: '+ score;
             circlegen();
+        }
+
+        document.addEventListener('keydown', (event)=>{
+            if (event.key.toLowerCase() === 'r' ){
+                endgame();
+            }
+        })
+
+        function endgame(){
+            document.querySelectorAll('.dot').forEach(dot => dot.remove());
         }
     </script>
 </body>
